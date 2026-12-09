@@ -530,7 +530,4 @@
         .then(function(){busy=false;if(btn)btn.disabled=false;});
     });
   });
-  document.querySelectorAll('a.wa,a.cta-wa,a[href="#"]').forEach(function(a){
-    if(/וואטסאפ|wa/.test(a.className+a.textContent)){a.addEventListener('click',function(e){e.preventDefault();});a.title='יחובר בהמשך (גרסת תצוגה)';}
-  });
 })();

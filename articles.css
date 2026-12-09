@@ -76,3 +76,7 @@
 .art-toc details[open] summary::after{transform:rotate(-135deg);margin-top:3px}
 @media (min-width:1101px){.art-toc summary{pointer-events:none;cursor:default}.art-toc summary::after{display:none}}
 @media (prefers-reduced-motion:reduce){.art-toc summary::after{transition:none}}
+
+/* v15 legal pages */
+.lg-contact{list-style:none!important;padding:0!important}
+.lg-contact li{margin:4px 0!important}
