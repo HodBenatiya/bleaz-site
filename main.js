@@ -504,11 +504,31 @@
   qs.forEach(function(q){q.querySelector('.qt').addEventListener('click',function(){var o=!q.classList.contains('open');qs.forEach(function(x){setQ(x,false)});setQ(q,o);});});
   qs.forEach(function(q){if(q.classList.contains('open'))setQ(q,true)});
 
-  /* ---------- preview mode: forms are mocks, nothing is sent anywhere ---------- */
-  document.querySelectorAll('form[data-demo]').forEach(function(f){
-    f.addEventListener('submit',function(e){e.preventDefault();
-      var n=f.querySelector('.demo-note');if(!n){n=document.createElement('p');n.className='demo-note';n.setAttribute('role','status');f.appendChild(n);}
-      n.textContent='גרסת תצוגה: הטופס עוד לא מחובר, והפרטים לא נשלחו לשום מקום.';});
+  /* ---------- lead forms: free relay (FormSubmit.co AJAX) to the address set in tools/site.config ----------
+     If the build tokens were not replaced (opening the raw source), forms fall back to a harmless preview message. */
+  var FORM_URL='https://formsubmit.co/ajax/connect4you.hr@gmail.com',CONTACT_PHONE='055-981-7733',CONTACT_PHONE_TEL='+972559817733';
+  var LIVE_FORM=FORM_URL.indexOf('%%')!==0;
+  document.querySelectorAll('form[data-lead]').forEach(function(f){
+    var note=f.querySelector('.lead-note'),btn=f.querySelector('button[type=submit]'),busy=false;
+    function say(t,ok,html){if(!note)return;note.className='lead-note '+(ok?'ok':'err');if(html)note.innerHTML=t;else note.textContent=t;}
+    f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+      if(!LIVE_FORM){say('גרסת תצוגה: הטופס אינו מחובר, והפרטים לא נשלחו.',false);return;}
+      var hp=f.querySelector('[name=_honey]');if(hp&&hp.value){return;}
+      var data={},bad=null;
+      [].slice.call(f.elements).forEach(function(el){if(!el.name||el.name==='_honey')return;
+        if(el.type==='checkbox'){if(el.checked)data[el.name]=el.value||'כן';if(el.required&&!el.checked&&!bad)bad=el;return;}
+        var v=(el.value||'').trim();if(el.tagName==='SELECT'&&v==='בחרו')v='';
+        if(v)data[el.name]=v;if(el.required&&!v&&!bad)bad=el;});
+      var ph=data['טלפון'];if(!bad&&ph&&ph.replace(/\D/g,'').length<7){bad=f.querySelector('[name="טלפון"]');}
+      if(bad){say(bad.type==='checkbox'?'יש לאשר את מסירת הפרטים כדי להמשיך.':'נא למלא שם וטלפון תקינים.',false);try{bad.focus();}catch(x){}return;}
+      data._subject='פנייה חדשה מאתר BLEAZ';data._template='table';data._captcha='false';data['עמוד']=location.pathname;
+      busy=true;if(btn)btn.disabled=true;say('שולחים…',true);
+      fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json();})
+        .then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();say('תודה. הפרטים התקבלו ונחזור אליכם בהקדם.',true);}else{throw new Error('relay');}})
+        .catch(function(){say('השליחה לא הצליחה. ניתן לפנות אלינו ישירות בטלפון <a href="tel:'+CONTACT_PHONE_TEL+'" dir="ltr">'+CONTACT_PHONE+'</a>.',false,true);})
+        .then(function(){busy=false;if(btn)btn.disabled=false;});
+    });
   });
   document.querySelectorAll('a.wa,a.cta-wa,a[href="#"]').forEach(function(a){
     if(/וואטסאפ|wa/.test(a.className+a.textContent)){a.addEventListener('click',function(e){e.preventDefault();});a.title='יחובר בהמשך (גרסת תצוגה)';}
