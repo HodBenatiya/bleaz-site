@@ -506,7 +506,7 @@
 
   /* ---------- lead forms: free relay (FormSubmit.co AJAX) to the address set in tools/site.config ----------
      If the build tokens were not replaced (opening the raw source), forms fall back to a harmless preview message. */
-  var FORM_URL='https://formsubmit.co/ajax/connect4you.hr@gmail.com',CONTACT_PHONE='055-981-7733',CONTACT_PHONE_TEL='+972559817733';
+  var FORM_URL='https://formsubmit.co/ajax/office@bleaz-jobs.co.il',CONTACT_PHONE='055-981-7733',CONTACT_PHONE_TEL='+972559817733';
   var LIVE_FORM=FORM_URL.indexOf('%%')!==0;
   document.querySelectorAll('form[data-lead]').forEach(function(f){
     var note=f.querySelector('.lead-note'),btn=f.querySelector('button[type=submit]'),busy=false;
