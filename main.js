@@ -522,12 +522,22 @@
       var ph=data['טלפון'];if(!bad&&ph&&ph.replace(/\D/g,'').length<7){bad=f.querySelector('[name="טלפון"]');}
       if(bad){say(bad.type==='checkbox'?'יש לאשר את מסירת הפרטים כדי להמשיך.':'נא למלא שם וטלפון תקינים.',false);try{bad.focus();}catch(x){}return;}
       data._subject='פנייה חדשה מאתר BLEAZ';data._template='table';data._captcha='false';data['עמוד']=location.pathname;
-      busy=true;if(btn)btn.disabled=true;say('שולחים…',true);
-      fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-        .then(function(r){return r.json();})
-        .then(function(j){if(j&&(j.success===true||j.success==='true')){f.reset();say('תודה. הפרטים התקבלו ונחזור אליכם בהקדם.',true);}else{throw new Error('relay');}})
-        .catch(function(){say('השליחה לא הצליחה. ניתן לפנות אלינו ישירות בטלפון <a href="tel:'+CONTACT_PHONE_TEL+'" dir="ltr">'+CONTACT_PHONE+'</a>.',false,true);})
-        .then(function(){busy=false;if(btn)btn.disabled=false;});
+      busy=true;if(btn)btn.disabled=true;if(btn)btn.setAttribute('aria-busy','true');say('שולחים…',true);
+      /* FormSubmit can take 15–45s to answer even when the lead was delivered, so: keep the user informed,
+         time out only after 75s, and never leave the form stuck on "שולחים…". */
+      var ctrl=('AbortController' in window)?new AbortController():null,settled=false,timedOut=false;
+      var slowT=setTimeout(function(){if(!settled)say('שולחים… זה עשוי לקחת עד דקה, נא לא לסגור את הדף.',true);},7000);
+      function finish(){settled=true;clearTimeout(slowT);clearTimeout(hardT);busy=false;if(btn){btn.disabled=false;btn.removeAttribute('aria-busy');}}
+      function fail(){finish();say('השליחה לא הצליחה. ניתן לפנות אלינו ישירות בטלפון <a href="tel:'+CONTACT_PHONE_TEL+'" dir="ltr">'+CONTACT_PHONE+'</a>.',false,true);}
+      var hardT=setTimeout(function(){if(settled)return;timedOut=true;if(ctrl){try{ctrl.abort();}catch(x){}}fail();},75000);
+      var opts={method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)};
+      if(ctrl)opts.signal=ctrl.signal;
+      var req;
+      try{req=fetch(FORM_URL,opts);}catch(x){req=Promise.reject(x);}
+      req.then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t);}catch(x){}
+          if(!settled&&j&&(j.success===true||j.success==='true')){finish();f.reset();say('תודה. הפרטים התקבלו ונחזור אליכם בהקדם.',true);}
+          else if(!settled){fail();}});})
+        .catch(function(){if(!settled&&!timedOut)fail();});
     });
   });
 })();
