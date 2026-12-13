@@ -1434,10 +1434,10 @@ body{background:#fff;color:var(--carbon);font:400 16px/1.5 var(--f)}
 .clients .cl-in{display:flex;flex-direction:column;align-items:center;gap:0;padding-block:64px 30px}
 .clients .cl-k{border:0;padding:0;margin:0;text-align:center;font:700 22px/1.3 var(--disp,var(--f));letter-spacing:.2px;color:var(--navy)}
 .clients .cl-k::after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin:14px auto 0;background:linear-gradient(90deg,var(--blue,#4D8CED),var(--violet-c,#BF63F3))}
-.cl-mq{direction:ltr;overflow:hidden;padding-block:14px 70px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.cl-mq{direction:rtl;overflow:hidden;padding-block:14px 70px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
 .cl-track{display:flex;width:max-content;animation:clmq 58s linear infinite;will-change:transform}
 .cl-mq:hover .cl-track,.cl-mq:focus-within .cl-track{animation-play-state:paused}
-@keyframes clmq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes clmq{from{transform:translate3d(0,0,0)}to{transform:translate3d(50%,0,0)}} /* RTL: items run right->left in order, track glides right */
 .cl-set{list-style:none;display:flex;align-items:center;gap:24px;padding:0 24px 0 0;margin:0;flex:0 0 auto}
 .cl-logos .cl-logo{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:272px;height:104px;padding:0 28px;border-radius:20px;background:#fff;border:1px solid #E3E6EC;box-shadow:0 1px 2px rgba(16,18,20,.04),0 14px 30px -20px rgba(16,18,20,.28);transition:transform .35s ease,box-shadow .35s ease}
 .cl-logos .cl-logo-dark{background:#121A2B;border-color:#121A2B;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 16px 32px -18px rgba(16,18,20,.65)}
