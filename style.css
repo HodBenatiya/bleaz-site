@@ -1428,3 +1428,36 @@ body{background:#fff;color:var(--carbon);font:400 16px/1.5 var(--f)}
 /* v15 skip link (keyboard accessibility) */
 .skip{position:absolute;top:-100px;right:16px;z-index:200;background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font:600 15px/1.2 var(--f);text-decoration:none}
 .skip:focus{top:10px}
+
+/* client logos (official logos, requested by Hod 2026-12-13; Bingo added per Hod) */
+.clients .cl-in{flex-direction:column;align-items:center;gap:22px;padding-block:36px 44px}
+.clients .cl-k{border:0;padding:0;text-align:center}
+.clients .cl-k br{display:none}
+.cl-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;width:100%;max-width:1080px}
+.cl-logos .cl-logo{display:flex;align-items:center;justify-content:center;height:92px;padding:0 22px;border-radius:18px;background:#fff;border:1px solid #E6E8EC;transition:transform .3s ease,box-shadow .3s ease}
+.cl-logos .cl-logo-dark{background:#121A2B;border-color:#121A2B;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 12px 26px -18px rgba(16,18,20,.6)}
+.cl-logos .cl-logo img{display:block;width:auto;height:auto;max-width:100%;object-fit:contain}
+.cl-logos .cl-logo img[alt="אלטשולר שחם טרייד"]{height:46px}
+.cl-logos .cl-logo img[alt="מיטב טרייד"]{height:32px}
+.cl-logos .cl-logo img[alt="כלל ביטוח ופיננסים"]{height:30px}
+.cl-logos .cl-logo img[alt="בינגו פיננסים"]{height:32px}
+@media (hover:hover){.cl-logos .cl-logo:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(16,18,20,.35)}}
+@media (max-width:1000px){
+  .cl-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px}
+}
+@media (max-width:600px){
+  .clients .cl-in{gap:18px;padding-block:30px 36px}
+  .cl-logos{gap:12px}
+  .cl-logos .cl-logo{height:78px;padding:0 16px;border-radius:14px}
+  .cl-logos .cl-logo img[alt="אלטשולר שחם טרייד"]{height:36px}
+  .cl-logos .cl-logo img[alt="מיטב טרייד"]{height:25px}
+  .cl-logos .cl-logo img[alt="כלל ביטוח ופיננסים"]{height:23px}
+  .cl-logos .cl-logo img[alt="בינגו פיננסים"]{height:25px}
+}
+@media (max-width:360px){
+  .cl-logos .cl-logo{padding:0 10px}
+  .cl-logos .cl-logo img[alt="אלטשולר שחם טרייד"]{height:31px}
+  .cl-logos .cl-logo img[alt="מיטב טרייד"]{height:21px}
+  .cl-logos .cl-logo img[alt="כלל ביטוח ופיננסים"]{height:20px}
+  .cl-logos .cl-logo img[alt="בינגו פיננסים"]{height:22px}
+}
