@@ -1468,3 +1468,15 @@ body{background:#fff;color:var(--carbon);font:400 16px/1.5 var(--f)}
   .cl-logos .cl-logo{width:auto}
 }
 @media (prefers-reduced-motion:reduce) and (max-width:900px){.cl-set{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px}}
+
+/* ---- specialty strip: static centered pills (per Hod 2026-12-13; only the client-logos strip moves) ---- */
+.strip .strip-in{display:block!important;overflow:visible!important;max-width:1240px!important;margin:0 auto;padding:26px 40px!important;height:auto!important}
+.strip .mq{display:flex;width:auto;height:auto;animation:none!important;transform:none!important}
+.strip .mq-g{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 12px;flex:1 1 auto}
+.strip .mq-g span{display:inline-flex;align-items:center;white-space:nowrap;padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #E1E4EA;font:600 16px/1.2 var(--disp,var(--f));color:var(--navy);box-shadow:0 1px 2px rgba(16,18,20,.04)}
+.strip .mq-g span::after,.strip .mq-g span:not(:last-child)::after{content:none!important;display:none!important;margin:0!important}
+@media (max-width:767px){
+  .strip .strip-in{padding:20px 16px!important;height:auto!important}
+  .strip .mq-g{gap:8px}
+  .strip .mq-g span{padding:8px 14px;font-size:14.5px}
+}
