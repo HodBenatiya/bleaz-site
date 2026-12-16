@@ -1490,3 +1490,6 @@ body{background:#fff;color:var(--carbon);font:400 16px/1.5 var(--f)}
   .strip .mq-g{gap:8px}
   .strip .mq-g span{padding:8px 14px;font-size:14.5px}
 }
+/* SEO 2026-12-16: contextual links from the home placement block to the service pages */
+.pc-text p a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.pc-text p a:hover{color:#0B4DAE}
