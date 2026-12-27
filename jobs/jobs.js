@@ -183,10 +183,12 @@
           '<div class="detail-actions">' +
             '<button type="button" class="btn-primary" data-jump-apply>הגשת מועמדות מהירה</button>' +
             '<a class="btn-outline btn-wa" href="' + waUrl + '" target="_blank" rel="noopener"><svg width="17" height="17" aria-hidden="true"><use href="#i-wa"/></svg><span>וואטסאפ · 055-981-7733</span></a>' +
+            '<a class="btn-outline btn-fullpage" href="/jobs/p/' + encodeURIComponent(job.id) + '/">עמוד המשרה המלא ↗</a>' +
             '<button type="button" class="btn-icon" data-share-job="' + esc(job.id) + '" aria-label="העתקת קישור למשרה"><svg width="17" height="17" aria-hidden="true"><use href="#i-share"/></svg></button>' +
           '</div></div>'
       : '<div class="detail-actions" style="margin:0 0 18px">' +
           '<a class="btn-outline btn-wa" href="' + waUrl + '" target="_blank" rel="noopener"><svg width="17" height="17" aria-hidden="true"><use href="#i-wa"/></svg><span>וואטסאפ · 055-981-7733</span></a>' +
+          '<a class="btn-outline btn-fullpage" href="/jobs/p/' + encodeURIComponent(job.id) + '/">עמוד המשרה המלא ↗</a>' +
         '</div>';
     return headerHtml +
       '<div class="detail-body"><div class="desc-text">' + esc(glueShekel(job.description)) + '</div></div>' +
@@ -205,10 +207,8 @@
     });
     const shareBtn = root.querySelector("[data-share-job]");
     if (shareBtn) shareBtn.addEventListener("click", async () => {
-      const u = new URL(window.location.href);
-      ["open", "cats", "cities", "salary"].forEach((k) => u.searchParams.delete(k));
-      u.searchParams.set("job", shareBtn.dataset.shareJob);
-      try { await navigator.clipboard.writeText(u.toString()); showToast("הקישור למשרה הועתק"); }
+      const shareUrl = window.location.origin + "/jobs/p/" + encodeURIComponent(shareBtn.dataset.shareJob) + "/";
+      try { await navigator.clipboard.writeText(shareUrl); showToast("הקישור למשרה הועתק"); }
       catch (_) { showToast("אפשר להעתיק את כתובת העמוד"); }
     });
 
